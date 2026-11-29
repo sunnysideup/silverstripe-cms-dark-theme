@@ -50,7 +50,7 @@ class LeftAndMainDarkThemeApi
     {
         if (null === self::$darkModeValueCache) {
             $member = Security::getCurrentUser();
-            if (self::is_valid_display_mode_setting((string) $member->DarkModeSetting)) {
+            if ($member && self::is_valid_display_mode_setting((string) $member->DarkModeSetting)) {
                 self::$darkModeSetInDatabaseCache = true;
                 self::$darkModeValueCache = (string) $member->DarkModeSetting;
             }

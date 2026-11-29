@@ -5,6 +5,7 @@ namespace Sunnysideup\CMSDarkTheme\Control;
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\HTTPRequest;
 use SilverStripe\Control\HTTPResponse;
+use SilverStripe\Security\Security;
 use Sunnysideup\CMSDarkTheme\Api\LeftAndMainDarkThemeApi;
 
 /**
@@ -24,6 +25,14 @@ class LeftAndMainDarkThemeToggle extends Controller
         'setlightmode',
         'setdarkmode',
     ];
+
+    protected function init()
+    {
+        parent::init();
+        if (! Security::getCurrentUser()) {
+            Security::permissionFailure($this);
+        }
+    }
 
     /**
      * set mode and then.
@@ -46,7 +55,7 @@ class LeftAndMainDarkThemeToggle extends Controller
      */
     public function switch($request)
     {
-        $owner = $this->getOwner();
+        $owner = $this;
         if (LeftAndMainDarkThemeApi::is_dark_mode()) {
             LeftAndMainDarkThemeApi::set_display_mode('Light');
         } else {
@@ -58,7 +67,7 @@ class LeftAndMainDarkThemeToggle extends Controller
 
     public function setlightmode($request): HTTPResponse
     {
-        $owner = $this->getOwner();
+        $owner = $this;
         LeftAndMainDarkThemeApi::set_display_mode('Light');
 
         return $owner->redirect('admin/myprofile#Root_Cms');
@@ -66,7 +75,7 @@ class LeftAndMainDarkThemeToggle extends Controller
 
     public function setdarkmode($request): HTTPResponse
     {
-        $owner = $this->getOwner();
+        $owner = $this;
         LeftAndMainDarkThemeApi::set_display_mode('Dark');
 
         return $owner->redirect('admin/myprofile#Root_Cms');
